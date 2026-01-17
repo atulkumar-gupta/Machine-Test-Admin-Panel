@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKS Machine Test - Login</title>
+    <style>
+        /* ... (Purana CSS wahi rahega) ... */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #ffffff; height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-text { display: flex; align-items: center; gap: 10px; }
+        .admin-panel-text { color: #2c7da0; font-size: 24px; font-weight: bold; }
+        main { flex-grow: 1; display: flex; justify-content: center; align-items: center; margin-bottom: 100px; }
+        .login-container { background-color: #eeeeee; padding: 40px; border: 1px solid #ddd; width: 500px; text-align: center; box-shadow: 0px 4px 10px rgba(0,0,0,0.1); }
+        .login-header { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px; }
+        .login-header h1 { color: #003366; font-size: 40px; font-weight: normal; }
+        .input-group { display: flex; margin-bottom: 15px; height: 40px; }
+        .label-box { background-color: #003366; color: white; width: 100px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; }
+        .input-group input { flex-grow: 1; border: 1px solid #ccc; padding: 0 10px; outline: none; }
+        .login-btn-container { display: flex; justify-content: flex-end; }
+        .login-button { background-color: #0071a1; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        footer { background-color: #111111; color: white; padding: 15px 50px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-text">
+            <img src="https://via.placeholder.com/150x40?text=AKS+Logo" alt="AKS Logo" style="height: 40px;">
+            <b style="font-size: 20px;">Machine Test</b>
+        </div>
+        <div class="admin-panel-text">Admin panel</div>
+    </header>
+
+    <main>
+        <div class="login-container">
+            <div class="login-header">
+                <span style="font-size: 50px;">🔒</span>
+                <h1>LOGIN HERE</h1>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <div class="label-box">Email</div>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="input-group">
+                    <div class="label-box">Password</div>
+                    <input type="password" id="password" required>
+                </div>
+
+                <div class="login-btn-container">
+                    <button type="submit" class="login-button">Login</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-left">Copyright © AKS Machine Test. All Rights Reserved.</div>
+        <div class="footer-right"><span>Powered by</span> <b>AKS</b></div>
+    </footer>
+
+   <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+
+        // Verification Logic
+        if(email === "atulkumarecec2020ritroorkee@gmail.com" && pass === "atul123@") {
+            // "dashboard.html" ki jagah Node.js route ka use karein
+            window.location.href = "/dashboard"; 
+        } else {
+            alert("Invalid Email or Password! Please try again.");
+        }
+    });
+</script>
+</body>
+</html>

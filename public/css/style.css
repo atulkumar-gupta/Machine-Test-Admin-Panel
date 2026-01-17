@@ -1,0 +1,27 @@
+body { font-family: Arial; margin: 0; }
+nav { background: #0b3c78; padding: 10px; }
+nav a, nav span { color: #fff; margin-right: 20px; text-decoration: none; }
+
+.dropdown { display: inline-block; position: relative; }
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #fff;
+}
+.dropdown:hover .dropdown-content { display: block; }
+
+.login-box {
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+footer {
+  background: #000;
+  color: #fff;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}

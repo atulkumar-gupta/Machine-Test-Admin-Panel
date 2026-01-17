@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKS Machine Test - Add Sub Category</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Header & Nav */
+        .top-header { background: white; padding: 10px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
+        .nav-bar { background: #003366; padding: 0 50px; display: flex; align-items: center; }
+        .nav-bar a, .nav-item { color: white; text-decoration: none; font-weight: bold; font-size: 14px; padding: 12px 20px; cursor: pointer; position: relative; display: inline-block; }
+        .nav-bar a:hover, .nav-item:hover { background: #0055a5; }
+
+        /* Dropdown Logic */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; top: 100%; left: 0; background: white; min-width: 180px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); z-index: 1000; border: 1px solid #ccc; }
+        .dropdown-content a { color: #333; padding: 10px 15px; display: block; border-bottom: 1px solid #eee; }
+        .dropdown-content a:hover { background: #f1f1f1; color: #003366; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Form Container */
+        .container { background: white; width: 90%; margin: 20px auto; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); border-radius: 4px; flex-grow: 1; }
+        h2 { color: #555; border-bottom: 2px solid #003366; padding-bottom: 10px; margin-top: 0; margin-bottom: 30px; font-size: 22px; }
+
+        .form-group { display: flex; align-items: center; margin-bottom: 15px; justify-content: center; }
+        .form-group label { width: 150px; font-weight: bold; text-align: right; margin-right: 20px; font-size: 14px; color: #444; }
+        .form-group input[type="text"], .form-group select { width: 300px; padding: 8px; border: 1px solid #ccc; border-radius: 3px; }
+        
+        .submit-btn { background: #006699; color: white; border: none; padding: 10px 40px; border-radius: 4px; cursor: pointer; display: block; margin: 20px auto; font-weight: bold; font-size: 16px; }
+
+        /* Table Style */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+        th { background: #444; color: white; text-align: left; padding: 12px; border: 1px solid #ddd; }
+        td { padding: 12px; border: 1px solid #ddd; background: white; }
+        
+        .status-active { color: orange; font-weight: bold; }
+        .edit-link { color: red; text-decoration: none; font-weight: bold; cursor: pointer; margin-right: 10px; }
+        .delete-icon { width: 18px; cursor: pointer; vertical-align: middle; }
+
+        /* Footer */
+        .footer { background: #111; color: white; padding: 15px 50px; font-size: 12px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+
+    <div class="top-header">
+        <div style="font-weight: bold; font-size: 24px; color: #003366;">AKS <small style="font-size: 10px; display: block; color: #666;">websoft consulting</small></div>
+        <div style="font-size: 13px;">Change Password | <a href="/" style="color: red; text-decoration: none; font-weight: bold;">Logout</a></div>
+    </div>
+
+    <div class="nav-bar">
+        <a href="/dashboard">Dashboard</a>
+        <div class="dropdown">
+            <div class="nav-item">Product </div>
+            <div class="dropdown-content">
+                <a href="/add-category">Add Category</a>
+                <a href="/add-sub-category">Add Sub Category</a>
+                <a href="/add-product">Add Product</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 id="pageTitle">Add Sub Category</h2>
+
+        <form id="subCategoryForm">
+            <input type="hidden" id="editRowIndex" value="">
+            <div class="form-group">
+                <label>Select Category</label>
+                <select id="mainCategory" required>
+                    <option value="">Select Option</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Clothing">Clothing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Add Sub Category</label>
+                <input type="text" id="subCategoryName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Active</label>
+                <input type="checkbox" id="isActive" checked style="margin-right: 285px;">
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">Submit</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr.No.</th>
+                    <th>Category Name</th>
+                    <th>Sub Category Name</th>
+                    <th>Status</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td>1</td>
+                    <td class="cat-val">Electronics</td>
+                    <td class="subcat-val">Mobile</td>
+                    <td class="status-active">Active</td>
+                    <td><span class="edit-link" onclick="editRow(this)">Edit</span></td>
+                    <td><img src="https://cdn-icons-png.flaticon.com/512/1214/1214428.png" class="delete-icon" onclick="deleteRow(this)" alt="delete"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <div>Copyright © AKS Machine Test. All Rights Reserved.</div>
+        <div>Powered by <b>AKS</b></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('subCategoryForm');
+        const tableBody = document.getElementById('tableBody');
+        const submitBtn = document.getElementById('submitBtn');
+        const editIndex = document.getElementById('editRowIndex');
+        const pageTitle = document.getElementById('pageTitle');
+
+        let counter = 1;
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cat = document.getElementById('mainCategory').value;
+            const subcat = document.getElementById('subCategoryName').value;
+            const active = document.getElementById('isActive').checked ? "Active" : "Inactive";
+
+            if (editIndex.value === "") {
+                // Add Mode
+                counter++;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${counter}</td>
+                    <td class="cat-val">${cat}</td>
+                    <td class="subcat-val">${subcat}</td>
+                    <td class="status-active">${active}</td>
+                    <td><span class="edit-link" onclick="editRow(this)">Edit</span></td>
+                    <td><img src="https://cdn-icons-png.flaticon.com/512/1214/1214428.png" class="delete-icon" onclick="deleteRow(this)" alt="delete"></td>
+                `;
+                tableBody.appendChild(row);
+            } else {
+                // Update Mode
+                const row = document.querySelector('.editing-row');
+                row.querySelector('.cat-val').innerText = cat;
+                row.querySelector('.subcat-val').innerText = subcat;
+                row.querySelector('.status-active').innerText = active;
+                
+                row.classList.remove('editing-row');
+                submitBtn.innerText = "Submit";
+                pageTitle.innerText = "Add Sub Category";
+                editIndex.value = "";
+            }
+
+            form.reset();
+            document.getElementById('isActive').checked = true;
+        });
+
+        function editRow(btn) {
+            const row = btn.closest('tr');
+            document.getElementById('mainCategory').value = row.querySelector('.cat-val').innerText;
+            document.getElementById('subCategoryName').value = row.querySelector('.subcat-val').innerText;
+            document.getElementById('isActive').checked = (row.querySelector('.status-active').innerText === "Active");
+            
+            document.querySelectorAll('tr').forEach(r => r.classList.remove('editing-row'));
+            row.classList.add('editing-row');
+            
+            submitBtn.innerText = "Update";
+            pageTitle.innerText = "Edit Sub Category";
+            editIndex.value = "editing";
+            window.scrollTo(0,0);
+        }
+
+        function deleteRow(img) {
+            if(confirm("Are you sure you want to remove this?")) {
+                img.closest('tr').remove();
+            }
+        }
+    </script>
+</body>
+</html>
